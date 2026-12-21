@@ -1,0 +1,38 @@
+# Temporary portfolio demo. Provision only with a NEW, disposable database.
+services:
+  - type: web
+    name: sgt-portfolio
+    runtime: node
+    plan: free
+    region: singapore
+    branch: main
+    autoDeployTrigger: "off"
+    buildCommand: >-
+      npm --prefix backend ci --include=dev &&
+      npm --prefix backend run prisma:generate
+    startCommand: >-
+      cd backend &&
+      node scripts/demo-catalogue.js &&
+      npm start
+    healthCheckPath: /api/ready
+    envVars:
+      - key: NODE_VERSION
+        value: "22.x"
+      - key: NODE_ENV
+        value: production
+      - key: FRONTEND_ORIGIN
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: sgt-portfolio-db
+          property: connectionString
+
+databases:
+  - name: sgt-portfolio-db
+    databaseName: sgt_portfolio
+    region: singapore
+    plan: free
+    postgresMajorVersion: "17"
+    ipAllowList: []
