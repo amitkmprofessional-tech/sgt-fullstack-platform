@@ -1,0 +1,71 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Product {
+  id            Int      @id @default(autoincrement())
+  name          String
+  description   String
+  category      String
+  price         Int
+  currency      String   @default("INR")
+  isSamplePrice Boolean  @default(true)
+  imageUrl      String
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@index([category])
+}
+
+enum EnquiryStatus {
+  PENDING
+  CONTACTED
+  COMPLETED
+}
+
+enum AppointmentStatus {
+  PENDING
+  CONFIRMED
+  COMPLETED
+  CANCELLED
+}
+
+model Enquiry {
+  id        String        @id @default(uuid())
+  name      String
+  phone     String
+  product   String
+  message   String
+  createdAt DateTime      @default(now())
+  status    EnquiryStatus @default(PENDING)
+
+  @@index([createdAt])
+  @@index([status, createdAt, id])
+}
+
+model Appointment {
+  id            String            @id @default(uuid())
+  name          String
+  phone         String
+  preferredDate DateTime          @db.Date
+  service       String
+  message       String
+  createdAt     DateTime          @default(now())
+  status        AppointmentStatus @default(PENDING)
+
+  @@index([preferredDate])
+  @@index([createdAt])
+  @@index([status, createdAt, id])
+}
+
+model Admin {
+  id           String   @id @default(uuid())
+  email        String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}

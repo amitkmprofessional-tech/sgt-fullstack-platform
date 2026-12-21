@@ -1,0 +1,58 @@
+# Local configuration and credentials at any depth
+.env
+.env.*
+!.env.example
+.envrc
+*.env
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+id_rsa*
+id_ed25519*
+credentials*.json
+*service-account*.json
+secrets/
+*.secret
+
+# Dependencies and generated output
+node_modules/
+dist/
+build/
+coverage/
+.vite/
+.cache/
+*.tsbuildinfo
+/backend/generated/
+
+# Database exports and local storage (keep Prisma migration SQL)
+*.dump
+*.backup
+*.sql.gz
+*.sqlite*
+*.db
+*.sql
+!backend/prisma/migrations/*/migration.sql
+pgdata/
+postgres_data/
+
+# Local tools and editor metadata
+.DS_Store
+*.log
+*.swp
+.idea/
+.vscode/
+.agents/
+.claude/
+.windsurf/
+skills-lock.json
+
+# Unreferenced local scaffolding and retired in-memory storage
+/frontend/README.md
+/frontend/src/assets/hero.png
+/frontend/src/assets/react.svg
+/frontend/src/assets/vite.svg
+/frontend/public/icons.svg
+/backend/src/data/submissions.js
