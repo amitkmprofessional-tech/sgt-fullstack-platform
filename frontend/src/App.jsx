@@ -120,6 +120,28 @@ function Photo({ src, sizes, ...props }) {
   );
 }
 
+const studio = {
+  street: "#27/1, Hindu Complex, MSR Main Road",
+  city: "Mathikere, Bengaluru 560054",
+  maps: "https://maps.app.goo.gl/1HnGPfyiKhz8UZyq5",
+};
+
+function StudioCard() {
+  return (
+    <a className="studio-card" href={studio.maps} target="_blank" rel="noopener noreferrer">
+      <img src="/studio/shop-small.webp" alt="Shubham Gifts storefront" />
+      <span>
+        <small><MapPin aria-hidden="true" /> Visit our studio</small>
+        {studio.street}<br />{studio.city}
+      </span>
+      <span className="studio-arrow">
+        <ArrowUpRight aria-hidden="true" />
+        Maps
+      </span>
+    </a>
+  );
+}
+
 const slides = [
   ["studio/lamp", "Glowing couple lamp with an engraved heart and lilies"],
   ["hero", "Ribbon-wrapped gift, name mug and photo frame"],
@@ -132,9 +154,7 @@ function Hero() {
     <section id="home">
       <div className="wrap hero">
         <div>
-          <small>
-            <MapPin /> Gokula, Mathikere, Bengaluru
-          </small>
+          <StudioCard />
           <h1>
             Personalised gifts
             <br />
@@ -157,6 +177,9 @@ function Hero() {
         </div>
         <div className="photo">
           <Photo sizes="(max-width: 800px) 92vw, 45vw" fetchPriority="high" src={"/" + slides[slide][0] + ".webp"} alt={slides[slide][1]} />
+          <div className="glints" aria-hidden="true" key={slide}>
+            <span>✦</span><span>✦</span><span>✦</span><span>✦</span>
+          </div>
           <div className="seal" aria-hidden="true">
             <svg viewBox="0 0 100 100">
               <defs>
@@ -435,9 +458,9 @@ function App() {
             <p>
               Shubham Gifts & Tattoo
               <br />
-              #27/1, Hindu Complex, MSR Main Road
+              {studio.street}
               <br />
-              Mathikere, Bengaluru 560054
+              {studio.city}
             </p>
             <p>
               Bring a photo, sketch or idea to discuss customisation and
@@ -445,7 +468,7 @@ function App() {
             </p>
             <a
               className="btn"
-              href="https://maps.app.goo.gl/1HnGPfyiKhz8UZyq5"
+              href={studio.maps}
               target="_blank"
               rel="noreferrer"
             >
