@@ -632,3 +632,36 @@ dialog h3 {
     margin-left: 0;
   }
 }
+
+.guides {
+  border-bottom: 1px solid var(--line);
+}
+.guides > div {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+  gap: 18px;
+}
+.guides a {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font: 550 clamp(19px, 2vw, 26px)/1.25 Play, serif;
+  padding: 12px 20px 12px 12px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+}
+.guides img {
+  width: 23%;
+  aspect-ratio: 1;
+  border-radius: 14px;
+}
+.guides svg {
+  flex: none;
+  margin-left: auto;
+  color: var(--pink);
+}
+.guides a:hover {
+  color: var(--violet);
+  background: var(--cream);
+}

@@ -1,0 +1,60 @@
+@import "./index.css";
+
+body {
+  width: min(90%, 760px);
+  margin: auto;
+  padding: 32px 0 56px;
+  line-height: 1.65;
+}
+a {
+  color: var(--violet);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-weight: 650;
+}
+header, footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 14px;
+}
+header a:first-child {
+  font: 650 21px Play, serif;
+  text-decoration: none;
+}
+footer, main {
+  border-top: 1px solid var(--line);
+  margin-top: 32px;
+  padding-top: 32px;
+}
+h1 { margin: 12px 0 24px; }
+h2 { margin: 32px 0 12px; font-size: clamp(25px, 4vw, 32px); }
+p, li { font-size: 18px; }
+li { margin-bottom: 10px; }
+section {
+  background: linear-gradient(115deg, var(--cream), #f4eafb);
+  padding: clamp(18px, 4vw, 36px);
+  border-radius: 22px;
+  margin: 28px 0;
+}
+section h2 { margin-top: 0; }
+label { font-weight: 650; display: block; margin-bottom: 14px; }
+input, select {
+  display: block;
+  width: 100%;
+  font: inherit;
+  border-radius: 10px;
+  border: 1px solid #9479a4;
+  padding: 10px;
+  background: white;
+  color: var(--ink);
+}
+output { font-weight: 650; color: var(--violet); }
+figure {
+  max-width: 320px;
+  margin: 24px auto 0;
+  text-align: center;
+}
+figure img { height: 100%; border-radius: 0; }
+figure div { overflow: hidden; border: 4px solid white; border-radius: 8px; }
+figcaption { margin-top: 10px; }

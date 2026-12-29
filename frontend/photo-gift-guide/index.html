@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>How to choose a photo for a personalised gift | Shubham Gifts</title>
+  <meta name="description" content="Try a private photo crop preview for square, portrait and landscape gifts. Compare frames, lamps and desk gifts before ordering in Mathikere, Bengaluru." />
+  <link rel="canonical" href="https://sgt-fullstack-platform.pages.dev/photo-gift-guide/" />
+  <link rel="stylesheet" href="/src/guide.css" />
+</head>
+<body>
+  <header><a href="/">Shubham Gifts &amp; Tattoo</a><a href="/#gifts">Browse gifts</a></header>
+  <main>
+    <small>Studio guides · Photo gifts</small>
+    <h1>Which photo will work best on a gift?</h1>
+    <p>Start with the shape of the gift. A close portrait can work beautifully in a tall frame, but the same photograph may lose the top of a head when it fills a wide rectangle. Check the edges before choosing a design.</p>
+    <section>
+      <h2>Try a photo crop</h2>
+      <p>Choose a photo to preview it here. Your photo stays in this browser tab. This tool does not upload or save it.</p>
+      <label>Photo (optional)<input id="photo" type="file" accept="image/jpeg,image/png,image/webp" /></label>
+      <label>Frame shape
+        <select id="shape">
+          <option value="1/1">Square · 1:1</option>
+          <option value="4/5">Portrait · 4:5</option>
+          <option value="3/2">Landscape · 3:2</option>
+        </select>
+      </label>
+      <figure>
+        <div id="frame"><img id="preview" src="/studio/octagon-small.webp" alt="Sample photo keepsake" /></div>
+        <figcaption><output id="result" aria-live="polite"></output></figcaption>
+      </figure>
+      <p>This is a centred rectangular preview. Check the exact print area with the studio, especially for hearts, circles and curved surfaces.</p>
+    </section>
+    <h2>Match the image to the surface</h2>
+    <ul>
+      <li><strong>Family frame.</strong> For a group, leave space beside the people at both ends. Compare a landscape crop with a square crop before adding a caption.</li>
+      <li><strong>Photo mug.</strong> Keep the main face on one side of the design. Decide which hand usually holds the mug and whether the image should face the person drinking or the person opposite.</li>
+      <li><strong>Engraved lamp.</strong> Choose an outline you can recognise even at thumbnail size. A couple standing against a plain sky gives clearer edges than two people in front of a crowded shop window.</li>
+    </ul>
+    <h2>Ordering a gift for someone in Bengaluru?</h2>
+    <p>Keep the original camera file rather than a screenshot. Send the occasion, exact spelling of names, preferred date and gift type in your enquiry. If you are planning from another city or country, confirm collection or delivery options with the studio before making plans.</p>
+    <a href="/#gifts">Choose a gift and enquire</a>
+  </main>
+  <footer><a href="/#contact">Visit our Mathikere studio</a><a href="/tattoo-design-guide/">Plan a tattoo design</a></footer>
+  <script type="module" src="./preview.js"></script>
+</body>
+</html>

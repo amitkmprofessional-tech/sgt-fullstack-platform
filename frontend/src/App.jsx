@@ -417,6 +417,19 @@ function App() {
             </div>
           </div>
         </section>
+        <section className="wrap guides" aria-label="Studio guides">
+          <Title label="Studio guides">Plan your design</Title>
+          <div>
+            <a href="/photo-gift-guide/">
+              <img src="/studio/octagon-small.webp" loading="lazy" alt="" />
+              <span>Choose a photo for a gift</span><ArrowUpRight />
+            </a>
+            <a href="/tattoo-design-guide/">
+              <img src="/6.webp" loading="lazy" alt="" />
+              <span>Prepare a tattoo design brief</span><ArrowUpRight />
+            </a>
+          </div>
+        </section>
         <section id="contact" className="wrap">
           <Photo className="storefront" src="/studio/shop.webp" sizes="(max-width: 800px) 84vw, 380px" alt="Shubham Gifts entrance with purple lettering and a blue gift logo" loading="lazy" />
           <div>

@@ -3,6 +3,11 @@ import { defineConfig, loadEnv } from 'vite'
 
 // https://vite.dev/config/
 export default defineConfig({
+  build: {
+    rolldownOptions: {
+      input: ['index.html', 'photo-gift-guide/index.html', 'tattoo-design-guide/index.html'],
+    },
+  },
   devtools: {
     // Remove this `apply` property to enable devtools for build as well
     apply: 'serve',
