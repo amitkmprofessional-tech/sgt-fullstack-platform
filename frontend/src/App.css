@@ -665,3 +665,9 @@ dialog h3 {
   color: var(--violet);
   background: var(--cream);
 }
+
+.backend-status button {
+  margin-left: 12px;
+  padding: 8px 0;
+  text-decoration: underline;
+}

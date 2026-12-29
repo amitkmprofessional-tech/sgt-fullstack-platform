@@ -215,13 +215,10 @@ function Catalogue({ show, request }) {
       async () => {
         try {
           const group = category === allGifts ? "" : category;
-          const signal = AbortSignal.any([
-            controller.signal,
-            AbortSignal.timeout(8000),
-          ]);
           const products = await getProducts(
             { search: term, category: group },
-            signal,
+            controller.signal,
+            () => setStatus("retrying"),
           );
           if (controller.signal.aborted) return;
           // Only a complete catalogue can supply all available filters.
@@ -275,6 +272,7 @@ function Catalogue({ show, request }) {
         ))}
       </div>
       {status === "loading" && <p role="status">Loading gifts…</p>}
+      {status === "retrying" && <p role="status">Waiting for the gift catalogue. Retrying automatically…</p>}
       {status === "error" && (
         <p role="alert">
           Couldn’t load gifts.{" "}
