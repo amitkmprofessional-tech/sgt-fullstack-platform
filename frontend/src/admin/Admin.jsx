@@ -12,6 +12,7 @@ import {
   Package,
   UserRound,
 } from "lucide-react";
+import { checkSession } from "../services/session";
 import { adminRequest } from "../services/admin";
 import { Collection, Overview } from "./Records";
 import "./admin.css";
@@ -55,7 +56,7 @@ function Login() {
         method: "POST",
         body: { email: email.trim(), password },
       });
-      const { admin } = await adminRequest("auth/me");
+      const { admin } = await checkSession(adminRequest);
       if (admin?.id) location.replace("/admin");
       else throw new Error("Unable to verify your session.");
     } catch (err) {
@@ -204,7 +205,10 @@ export default function Admin() {
     document.title =
       (login ? "Sign in" : sections[route]?.[0] || "Overview") +
       " · Shubham Admin";
-    adminRequest("auth/me", { signal: controller.signal })
+    checkSession(adminRequest, {
+      signal: controller.signal,
+      onRetry: () => setState("retrying"),
+    })
       .then(({ admin: profile }) => {
         if (controller.signal.aborted) return;
         if (!profile?.id) return end();
@@ -230,15 +234,18 @@ export default function Admin() {
         {state === "offline" ? (
           <>
             <p role="alert">
-              Can’t verify your session. Check the backend connection and
-              authentication configuration.
+              We couldn’t verify your session. Please try again in a moment.
             </p>
             <button className="primary" onClick={() => location.reload()}>
               Try again
             </button>
           </>
         ) : (
-          <p role="status">Checking your session…</p>
+          <p role="status">
+            {state === "retrying"
+              ? "Waiting for the server. We’ll retry automatically for about a minute."
+              : "Checking your session…"}
+          </p>
         )}
       </div>
     </main>

@@ -26,11 +26,11 @@ export async function adminRequest(
       body: body ? JSON.stringify(body) : undefined,
     });
   } catch {
-    throw new Error(
+    throw Object.assign(new Error(
       method === "GET"
         ? "Couldn’t reach the server. Check your connection."
         : "Unable to verify the request. Check your connection and refresh before retrying.",
-    );
+    ), { status: 0 });
   }
   if (signal?.aborted) throw signal.reason;
   if (response.status === 401 && path !== "auth/login") {
@@ -38,10 +38,10 @@ export async function adminRequest(
     throw Object.assign(new Error("Please sign in again."), { status: 401 });
   }
   if (!response.ok)
-    throw new Error(
+    throw Object.assign(new Error(
       errors[response.status] ||
         "The server couldn’t complete this request. Try again later.",
-    );
+    ), { status: response.status });
   if (response.status === 204) return null;
   return response.json().catch(() => {
     throw new Error("The server returned an unreadable response.");
