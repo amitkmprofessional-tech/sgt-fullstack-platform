@@ -23,10 +23,12 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 80px;
-  --rust: #a54729;
-  --line: #e5dacf;
-  --cream: #fbf5eb;
-  --ink: #2c211c;
+  --pink: #b51b64;
+  --blue: #203ca2;
+  --violet: #601489;
+  --line: #e3d9e9;
+  --cream: #fff6ed;
+  --ink: #271536;
 }
 body {
   margin: 0;
@@ -76,13 +78,13 @@ h3 {
 }
 p {
   line-height: 1.65;
-  color: #65584e;
+  color: #615468;
 }
 small {
   display: flex;
   align-items: center;
   gap: 8px;
-  color: var(--rust);
+  color: var(--pink);
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.15em;

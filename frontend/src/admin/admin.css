@@ -1,13 +1,13 @@
 body {
-  background: #faf7f1;
-  --muted: #75655d;
+  background: #fbf8fc;
+  --muted: #6a5870;
   --paper: #fffefb;
-  --peach: #f8e9de;
+  --lilac: #f1e5fa;
   font-size: 15px;
   overflow-wrap: anywhere;
 }
 :focus-visible {
-  outline: 3px solid var(--rust);
+  outline: 3px solid var(--violet);
   outline-offset: 3px;
 }
 body:has(dialog[open]) {
@@ -15,7 +15,7 @@ body:has(dialog[open]) {
 }
 a:hover,
 button:hover:not(:disabled) {
-  color: var(--rust);
+  color: var(--violet);
 }
 button:disabled {
   opacity: 0.55;
@@ -66,7 +66,7 @@ svg {
 }
 .primary,
 .buttons .primary {
-  background: var(--rust);
+  background: var(--violet);
   border: 1px solid transparent;
   color: white;
   min-height: 44px;
@@ -82,7 +82,7 @@ svg {
 dialog a,
 .phone,
 .queue:hover b {
-  color: var(--rust);
+  color: var(--violet);
 }
 .buttons .destroy {
   background: #9c312b;
@@ -114,7 +114,7 @@ aside {
 .mark svg {
   width: 37px;
   height: 37px;
-  color: var(--rust);
+  color: var(--violet);
 }
 .mark small {
   font: 700 10px DM;
@@ -141,8 +141,8 @@ nav a:hover,
   background: var(--cream);
 }
 nav [aria-current] {
-  background: var(--peach);
-  color: var(--rust);
+  background: var(--lilac);
+  color: var(--violet);
 }
 .account {
   margin-top: auto;
@@ -223,7 +223,7 @@ dialog {
 }
 .metric span:first-child svg {
   background: var(--cream);
-  color: var(--rust);
+  color: var(--violet);
   padding: 9px;
   border-radius: 12px;
   width: 40px;
@@ -234,12 +234,12 @@ dialog {
   letter-spacing: -0.06em;
 }
 .metric span:last-child {
-  color: var(--rust);
+  color: var(--violet);
   font-size: 14px;
   justify-content: space-between;
 }
 .metric:hover {
-  border-color: #cd987c;
+  border-color: #aa83c1;
 }
 .queues .bar {
   margin-bottom: 17px;
@@ -294,8 +294,8 @@ table {
 }
 th {
   font-weight: 600;
-  color: #766158;
-  background: #f5eee4;
+  color: #6a5870;
+  background: #f7effb;
   white-space: nowrap;
 }
 th,

@@ -28,6 +28,7 @@ header .wrap {
   height: 80px;
 }
 .brand {
+  color: var(--violet);
   font: 650 26px/1 Play;
   letter-spacing: -1px;
   gap: 9px;
@@ -35,7 +36,7 @@ header .wrap {
 .brand svg {
   width: 38px;
   height: 38px;
-  color: var(--rust);
+  color: var(--blue);
 }
 .brand small {
   font: 700 10px DM;
@@ -53,13 +54,13 @@ nav a {
 }
 nav a:hover,
 [aria-current] {
-  color: var(--rust);
+  color: var(--violet);
   border-color: currentColor;
 }
 .btn {
   display: inline-flex;
-  background: var(--rust);
-  border: 1px solid var(--rust);
+  background: var(--violet);
+  border: 1px solid var(--violet);
   color: white;
   border-radius: 100px;
   font-weight: 600;
@@ -73,7 +74,7 @@ header .btn {
 }
 .outline {
   color: var(--ink);
-  border-color: #857264;
+  border-color: #917aa3;
   background: transparent;
 }
 .btn:hover,
@@ -92,6 +93,7 @@ section {
   background: var(--cream);
 }
 #home {
+  background: linear-gradient(112deg, var(--cream), #fff3f5 53%, #f0e7fb);
   padding: clamp(38px, 4vw, 66px) 0;
   border-bottom: 1px solid var(--line);
 }
@@ -107,7 +109,7 @@ h1 {
   margin: 21px 0;
 }
 em {
-  color: var(--rust);
+  color: var(--pink);
   font-weight: 500;
 }
 .hero p {
@@ -129,7 +131,7 @@ em {
   place-items: center;
   background: #fff9ef;
   border-radius: 50%;
-  color: var(--rust);
+  color: var(--violet);
 }
 .seal {
   position: absolute;
@@ -167,7 +169,7 @@ em {
 }
 .controls button:hover,
 .close:hover {
-  background: var(--rust);
+  background: var(--violet);
   color: white;
 }
 .label {
@@ -186,18 +188,18 @@ em {
   align-items: end;
 }
 #gifts label {
-  border: 1px solid #d8cdc2;
+  border: 1px solid #d8cbe1;
   border-radius: 50px;
   padding: 13px 18px;
   width: min(330px, 35%);
-  color: #78695d;
+  color: #6a5870;
 }
 input {
   width: 90%;
   outline: none;
 }
 #gifts label:focus-within {
-  outline: 2px solid var(--rust);
+  outline: 2px solid var(--violet);
 }
 .filters {
   margin: 26px 0;
@@ -222,7 +224,7 @@ input {
 }
 .card {
   text-align: left;
-  color: #796659;
+  color: #6a5870;
   font-size: 14px;
 }
 .card .row,
@@ -235,9 +237,10 @@ input {
 .card:hover .row,
 #gifts p button,
 article svg {
-  color: var(--rust);
+  color: var(--violet);
 }
 .grid img {
+  aspect-ratio: 1;
   transition: 0.3s;
 }
 .grid button:hover img {
@@ -253,14 +256,14 @@ footer {
 }
 #tattoos small,
 footer .brand :is(svg, small) {
-  color: #fac09c;
+  color: #ffb3d6;
 }
 .service {
   display: block;
   text-align: left;
   width: 100%;
   border-bottom: 1px solid #ffffff35;
-  color: #e2d6cb;
+  color: #e4d7ec;
   padding: 6px 0 18px;
 }
 .service span {
@@ -268,7 +271,7 @@ footer .brand :is(svg, small) {
 }
 .service[aria-pressed="true"] span,
 .service:hover span {
-  color: #fac09c;
+  color: #ffb3d6;
 }
 #tattoos .btn {
   background: var(--cream);
@@ -288,17 +291,25 @@ article svg {
   height: 32px;
   margin-bottom: 16px;
 }
+footer .brand { color: white; }
 #contact {
-  text-align: center;
-}
-#contact small {
+  display: grid;
+  grid-template-columns: min(38%, 380px) minmax(0, 425px);
+  align-items: center;
   justify-content: center;
+  gap: clamp(32px, 7vw, 100px);
 }
-#contact small:after {
-  content: "";
-  width: 32px;
-  height: 1px;
-  background: currentColor;
+.storefront {
+  aspect-ratio: 960 / 1275;
+  box-shadow: 0 12px 36px #36134c1c;
+}
+@media (max-width: 800px) {
+  #contact {
+    grid-template-columns: min(100%, 420px);
+    text-align: center;
+  }
+  #contact small { justify-content: center; }
+  .storefront { width: min(84vw, 340px); margin: auto; }
 }
 #contact .btn {
   margin-top: 10px;
@@ -314,12 +325,13 @@ dialog {
   color: inherit;
 }
 dialog::backdrop {
-  background: #201309ad;
+  background: #190924b5;
 }
 dialog article {
   padding: 24px;
 }
 dialog img {
+  object-fit: contain;
   border-radius: 0;
   max-height: 52vh;
 }
@@ -484,7 +496,7 @@ dialog h3 {
 .backend-status {
   margin-top: 12px;
   font-size: 12px;
-  color: #e2d6cb;
+  color: #e4d7ec;
 }
 
 .product {
@@ -500,7 +512,7 @@ dialog h3 {
 .enquire {
   margin-top: auto;
   align-self: start;
-  color: var(--rust);
+  color: var(--violet);
   font-weight: 650;
   font-size: 14px;
 }
@@ -558,7 +570,7 @@ dialog h3 {
   resize: vertical;
 }
 .request :focus-visible {
-  outline: 2px solid var(--rust);
+  outline: 2px solid var(--violet);
   outline-offset: 2px;
 }
 .request p {
@@ -573,4 +585,50 @@ dialog h3 {
 .request button:disabled {
   opacity: 0.65;
   cursor: wait;
+}
+
+.developer {
+  padding: clamp(36px, 4vw, 60px) 0;
+  background: linear-gradient(110deg, var(--cream), #fff3f5 48%, #f0e7fb);
+  border-top: 1px solid var(--line);
+}
+.developer .wrap {
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 3vw, 44px);
+}
+.developer img {
+  width: clamp(112px, 11vw, 144px);
+  height: auto;
+  aspect-ratio: 1;
+  object-position: 50% 18%;
+  border-radius: 50%;
+  border: 4px solid white;
+  box-shadow: 0 0 0 1px var(--line), 0 10px 25px #37134c16;
+}
+.developer h2 {
+  font-size: clamp(30px, 3vw, 44px);
+}
+.developer p {
+  margin: 8px 0 0;
+}
+.developer .actions {
+  margin-left: auto;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+@media (max-width: 900px) {
+  .developer .wrap {
+    flex-direction: column;
+    text-align: center;
+  }
+  .developer .label {
+    justify-content: center;
+  }
+  .developer .label::before {
+    display: none;
+  }
+  .developer .actions {
+    margin-left: 0;
+  }
 }

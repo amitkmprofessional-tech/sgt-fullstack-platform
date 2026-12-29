@@ -1,3 +1,4 @@
+import DeveloperProfile from "./components/DeveloperProfile";
 import RequestDialog from "./components/RequestDialog";
 import BackendStatus from "./components/BackendStatus";
 import { useState, useRef, useEffect } from "react";
@@ -17,7 +18,7 @@ import {
   ArrowUp,
 } from "lucide-react";
 import { getProducts } from "./services/api";
-import { galleryCaptions, tattoos } from "./data";
+import { gallery, tattoos } from "./data";
 import "./App.css";
 
 const links = {
@@ -100,7 +101,27 @@ function Header() {
     </header>
   );
 }
+const photoWidths = {
+  "/1.webp": 1000,
+  "/studio/lamp.webp": 1320,
+  "/studio/shop.webp": 960,
+};
+
+function Photo({ src, sizes, ...props }) {
+  const width = photoWidths[src] ?? (src.startsWith("/studio/") ? 850 : null);
+  const small = src.replace(".webp", "-small.webp");
+  return (
+    <img
+      src={src}
+      srcSet={width ? `${small} 480w, ${src} ${width}w` : undefined}
+      sizes={width ? sizes : undefined}
+      {...props}
+    />
+  );
+}
+
 const slides = [
+  ["studio/lamp", "Glowing couple lamp with an engraved heart and lilies"],
   ["hero", "Ribbon-wrapped gift, name mug and photo frame"],
   [6, "Fine line floral tattoo"],
   [3, "Custom photo pillow"],
@@ -135,7 +156,7 @@ function Hero() {
           </div>
         </div>
         <div className="photo">
-          <img src={"/" + slides[slide][0] + ".webp"} alt={slides[slide][1]} />
+          <Photo sizes="(max-width: 800px) 92vw, 45vw" fetchPriority="high" src={"/" + slides[slide][0] + ".webp"} alt={slides[slide][1]} />
           <div className="seal" aria-hidden="true">
             <svg viewBox="0 0 100 100">
               <defs>
@@ -155,13 +176,13 @@ function Hero() {
           <div className="controls">
             <button
               aria-label="Previous image"
-              onClick={() => setSlide((slide + 2) % 3)}
+              onClick={() => setSlide((slide + slides.length - 1) % slides.length)}
             >
               <ChevronLeft />
             </button>
             <button
               aria-label="Next image"
-              onClick={() => setSlide((slide + 1) % 3)}
+              onClick={() => setSlide((slide + 1) % slides.length)}
             >
               <ChevronRight />
             </button>
@@ -265,7 +286,7 @@ function Catalogue({ show, request }) {
           {results.map((product) => (
             <div key={product.id} className="product">
               <button className="card" onClick={() => show(product)}>
-                <img src={product.imageUrl} alt="" />
+                <Photo src={product.imageUrl} sizes="(max-width: 800px) 45vw, 30vw" loading="lazy" alt="" />
                 <div className="row">
                   {product.name}
                   <ArrowUpRight />
@@ -356,15 +377,11 @@ function App() {
         <section className="wrap" id="gallery">
           <Title label="Gallery">Design inspiration</Title>
           <div className="grid gallery">
-            {[7, 4, 8, 5, 6, 0].map((id) => {
-              const name =
-                id < 6 ? galleryCaptions[id] : tattoos[id - 6][0] + " tattoo";
+            {gallery.map(([id, name]) => {
+              const imageUrl = "/" + id + ".webp";
               return (
-                <button
-                  key={id}
-                  onClick={() => show({ name, imageUrl: "/" + id + ".webp" })}
-                >
-                  <img loading="lazy" src={"/" + id + ".webp"} alt={name} />
+                <button key={id} onClick={() => show({ name, imageUrl })}>
+                  <Photo loading="lazy" sizes="(max-width: 800px) 30vw, 15vw" src={imageUrl} alt={name} />
                 </button>
               );
             })}
@@ -401,25 +418,31 @@ function App() {
           </div>
         </section>
         <section id="contact" className="wrap">
-          <Title label="Contact us">Visit the studio</Title>
-          <p>
-            Shubham Gifts & Tattoo
-            <br />
-            Gokula, Mathikere, Bengaluru
-          </p>
-          <p>
-            Bring a photo, sketch or idea to discuss customisation and
-            availability.
-          </p>
-          <a
-            className="btn"
-            href="https://maps.app.goo.gl/1HnGPfyiKhz8UZyq5"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Open in Google Maps <ArrowUpRight />
-          </a>
+          <Photo className="storefront" src="/studio/shop.webp" sizes="(max-width: 800px) 84vw, 380px" alt="Shubham Gifts entrance with purple lettering and a blue gift logo" loading="lazy" />
+          <div>
+            <Title label="Contact us">Visit the studio</Title>
+            <p>
+              Shubham Gifts & Tattoo
+              <br />
+              #27/1, Hindu Complex, MSR Main Road
+              <br />
+              Mathikere, Bengaluru 560054
+            </p>
+            <p>
+              Bring a photo, sketch or idea to discuss customisation and
+              availability.
+            </p>
+            <a
+              className="btn"
+              href="https://maps.app.goo.gl/1HnGPfyiKhz8UZyq5"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Open in Google Maps <ArrowUpRight />
+            </a>
+          </div>
         </section>
+        <DeveloperProfile />
       </main>
       <footer>
         <div className="wrap row">
